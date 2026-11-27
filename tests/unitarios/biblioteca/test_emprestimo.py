@@ -9,4 +9,28 @@
 #          teto maximo de 60.0 reais (Fase Novo Red), implemente a regra
 #          (Fase Novo Green) e refatore com dicionario (Fase Novo Refactor).
 # ==============================================================================
+from app.biblioteca.emprestimo import calcular_multa_atraso
 
+def test_sem_atraso_retorna_zero():
+    assert calcular_multa_atraso(0) == 0.0
+
+
+def test_dias_negativos_retorna_zero():
+    assert calcular_multa_atraso(-3) == 0.0
+
+def test_atraso_leve_fronteira_inferior_1_dia():
+    assert calcular_multa_atraso(1) == 1.5
+
+def test_atraso_leve_4_dias():
+    assert calcular_multa_atraso(4) == 6.0
+
+
+def test_atraso_leve_fronteira_superior_7_dias():
+    assert calcular_multa_atraso(7) == 10.5
+
+def test_atraso_prolongado_fronteira_8_dias():
+    assert calcular_multa_atraso(8) == 29.0
+
+
+def test_atraso_prolongado_10_dias():
+    assert calcular_multa_atraso(10) == 35.0
